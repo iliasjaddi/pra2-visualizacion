@@ -1,0 +1,88 @@
+organizacion,qid,es_humano,pais_qid,pais,descripcion_wd
+Acclarent,Q4672650,False,Q30,Estados Unidos,a subsidiary of Johnson and Johnson
+Alibaba,Q1359568,False,Q148,República Popular China,Chinese multinational technology company
+Amazon,,False,,,
+Anthropic,Q116758847,False,Q30,Estados Unidos,American artificial intelligence corporation
+Anysphere,Q135683783,False,Q30,Estados Unidos,"American artificial intelligence software company known for the AI-native code editor, Cursor"
+Apple,Q312,False,Q30,Estados Unidos,"American multinational technology company based in Cupertino, California"
+Baidu,Q14772,False,Q148,República Popular China,Chinese web services company
+Boston Dynamics,Q2298325,False,Q30,Estados Unidos,engineering and robotics design company
+ByteDance,Q55606242,False,Q148,República Popular China,Chinese Internet and technology company
+Centrelink,Q5062688,False,Q408,Australia,federal social security program of the Australian Government
+Chai,Q131362989,False,Q30,Estados Unidos,American artificial intelligence corporation
+Character.ai,Q115517493,False,,,American neural language model chatbot service
+Chinese Communist Party,Q17427,False,Q148,República Popular China,founding and ruling party of the People's Republic of China
+Chinese government,Q936190,False,Q148,República Popular China,administrative bodies of China
+Clearview AI,Q82969314,False,Q30,Estados Unidos,American facial recognition company
+Coco Robotics,Q140511839,False,Q30,Estados Unidos,American robotics company
+CompVis LMU,,False,,,
+Cruise,Q42377899,False,Q30,Estados Unidos,self-driving car company
+CrushOn.AI,,False,,,
+DataWorks Plus,Q96736499,False,,,privately held biometrics systems integrator
+DeepSeek,Q131577453,False,Q148,República Popular China,Chinese artificial intelligence company
+Department for Work and Pensions,Q1191394,False,Q145,Reino Unido,United Kingdom government ministerial department
+EleutherAI,Q106289326,False,Q30,Estados Unidos,open source AI research
+ElevenLabs,Q116798355,False,,,AI voice technology company specializing in Speech to Text and Text to Speech.
+FaceApp,Q30325604,False,,,mobile application
+Flock Safety,Q108485435,False,Q30,Estados Unidos,American video surveillance company
+GPTZero,Q122791560,False,,,content analysis tool
+Gaggle,Q5516863,False,,,musical artist
+Google,Q95,False,Q30,Estados Unidos,"American multinational technology company, a subsidiary of Alphabet Inc."
+Government of Spain,Q1194749,False,Q29,España,Executive authority of Spain
+Grammarly,Q16840770,False,Q30,Estados Unidos,"Online grammar, spell checking and plagiarism detection platform"
+HireVue,Q123293603,False,,,American human resources technology company
+Huawei,Q160120,False,Q148,República Popular China,Chinese multinational technology enterprise
+IBM,Q37156,False,Q30,Estados Unidos,American multinational technology company
+Inflection,Q113270365,False,Q30,Estados Unidos,Artificial intelligence company
+Integra LifeSciences,Q30283982,False,Q30,Estados Unidos,"company in Plainsboro Center, United States"
+Knightscope,Q17063140,False,Q30,Estados Unidos,Security company
+LAION,,False,,,
+Lensa AI,,False,,,
+Leonardo AI,Q124157014,False,,,image generator program
+Lockheed Martin,Q7240,False,Q30,Estados Unidos,US aerospace and defense manufacturer
+McDonald's,Q38076,False,Q30,Estados Unidos,American fast food restaurant chain
+Megvii,Q67158557,False,Q148,República Popular China,Chinese technology company
+Meta,Q380,False,Q30,Estados Unidos,American technology company
+Microsoft,Q2283,False,Q30,Estados Unidos,American multinational technology corporation
+Midjourney,,False,,,
+Mistral,Q119718658,False,Q142,Francia,French AI company
+Moltbook,Q137946832,False,,,social network for AI agents
+Murat Ayfer,,False,,,
+NEC,Q219203,False,Q17,Japón,Japanese technology corporation
+NaviHealth,Q64142448,False,Q30,Estados Unidos,"company in Brentwood, United States"
+Netradyne,Q137049235,False,,,American artifical intelligence company
+Nomi AI,,False,,,
+Nous Research,Q141810923,False,,,American AI research company
+NtechLab,,False,,,
+Omnilert,,False,,,
+OpenAI,Q21708200,False,Q30,Estados Unidos,American artificial intelligence research organization
+OpenClaw,Q137916205,False,,,open-source autonomous AI assistant software
+Otter.ai,Q65172862,False,,,virtual transcription service
+Perplexity,Q124333951,False,Q30,Estados Unidos,American conversational search engine company
+Peter Steinberger,Q40360267,True,,,Austrian immunologist and university professor
+PimEyes,Q122863731,False,,,facial recognition search website (2017-)
+ProctorU,Q14924160,False,,,genus of insects
+Proctorio,Q104977304,False,,,chemical compound
+Raytheon,Q30338223,False,Q16,Canadá,
+RealPage,Q23134166,False,Q30,Estados Unidos,American property software corporation
+Replika,Q52047634,False,,,
+Runway,Q123367593,False,Q30,Estados Unidos,American research company
+Russian government,Q1140115,False,Q159,Rusia,"highest federal executive body in the Russian Federation, headed by the Prime Minister"
+Serve Robotics,Q112583437,False,Q16,Canadá,American autonomous delivery robotics company
+ShotSpotter,Q4265757,False,,,system that detects and conveys the location of gunfire or other weapon fire
+Snapchat,Q333618,False,,,American photo messaging application
+Stability AI,Q123592234,False,Q145,Reino Unido,British multinational artificial intelligence company
+Synthesia,Q7662707,False,,,piano keyboard trainer
+Tencent,Q860580,False,Q148,República Popular China,Chinese multinational investment holding conglomerate
+Tesla,Q478214,False,Q30,Estados Unidos,American automotive and clean energy company
+The Indian Deepfaker,,False,,,
+Thomson Reuters,Q1141267,False,Q16,Canadá,Canadian multinational information conglomerate (2008-)
+Turnitin,Q7856068,False,Q30,Estados Unidos,Internet-based plagiarism-prevention service
+Twitter,Q1390577,False,Q30,Estados Unidos,defunct American social media company
+UK Home Office,Q113443332,False,,,scientific article published on 25 July 2002
+Uber,Q780442,False,Q30,Estados Unidos,"peer-to-peer ridesharing, food delivery, and transportation network company headquartered in San Francisco, California"
+UserWay,Q116046071,False,Q30,Estados Unidos,Israeli technology company
+Valery Korovin,Q4233601,True,,,Russian sociologist and journalist
+You.com,Q111598768,False,Q30,Estados Unidos,private search engine
+Zoox,Q65121026,False,Q30,Estados Unidos,company developing automated taxis
+xAI,Q120599684,False,Q30,Estados Unidos,American artificial intelligence and social media division of SpaceX

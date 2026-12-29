@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuando la IA causa un daño, ¿se sabe quién la desarrolló?</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--tinta:#191919;--gris:#5c5c5c;--linea:#e3e3e3;--azul:#257de0;--naranja:#e8611c;--morado:#6a4ce2;--verde:#00997a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--tinta);font:19px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,3.3vw,46px)}h2{font-size:clamp(26px,2.6vw,34px)}p{margin:14px 0 0}
+.historia{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:0 40px;max-width:1440px;margin:0 auto;padding:0 32px}
+.lienzo{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;height:100svh}
+.lienzo canvas,.lienzo svg{position:absolute;inset:0;width:100%;height:100%}
+.lienzo canvas{pointer-events:none}.lienzo svg{pointer-events:none}
+.pasos{grid-column:1;grid-row:1;position:relative;z-index:1}
+#inciertos{align-self:flex-start;margin-top:16px;padding:9px 14px;min-height:44px;border:1px solid #8a8a8a;border-radius:6px;background:#fff;color:inherit;font:600 16px "Source Sans 3",system-ui,sans-serif;cursor:pointer}#inciertos[aria-pressed=true]{background:var(--tinta);color:#fff}
+#pausa{margin-top:18px;padding:8px 0;min-height:40px;border:0;background:none;font:inherit;font-size:15px;color:var(--gris);text-decoration:underline;text-underline-offset:3px;cursor:pointer}@media(prefers-reduced-motion:reduce){#pausa{display:none}}
+.portada{background:#fff;box-shadow:0 0 22px 22px #fff}
+.paso{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.cifra{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(76px,9vw,136px);line-height:.95;display:block;margin:0 0 16px;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+#recortes{position:absolute;right:0;top:36%;width:min(252px,31%);z-index:3;display:grid;gap:14px}
+.recorte{display:block;background:#fff;border:1px solid #c9c9c9;border-radius:4px;padding:13px 15px 12px;color:inherit;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.1);font-size:14px;line-height:1.4;animation:sube .5s .75s both}
+.recorte:hover{border-color:var(--tinta)}.recorte small{display:block;font-size:13px;color:var(--gris)}
+.recorte b{display:block;font:600 18px/1.22 "Source Serif 4",Georgia,serif;margin:5px 0 6px}
+.recorte em{display:block;font-style:normal;font-weight:600;border-top:1px solid var(--linea);margin-top:9px;padding-top:8px}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}}@media(prefers-reduced-motion:reduce){.recorte{animation:none}}
+.movil{display:none}
+.pre{display:block;font:600 21px/1.3 "Source Sans 3",system-ui,sans-serif;margin-bottom:6px}.pre.de{margin:-6px 0 10px}
+strong{font-weight:700}
+.def{position:absolute;z-index:4;border:0;background:none;padding:3px 0;margin:0;font:600 14px/18px "Source Sans 3",system-ui,sans-serif;color:var(--tinta);cursor:help;text-decoration:underline dotted #8a8a8a 1.5px;text-underline-offset:4px;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.def:hover{color:var(--azul)}
+#def{position:absolute;z-index:6;width:min(330px,92%);background:var(--tinta);color:#fff;border-radius:6px;padding:12px 15px;font-size:15px;line-height:1.45;pointer-events:none}#def[hidden]{display:none}#def b{display:block;margin-bottom:3px}
+.nota{font-size:15px;color:var(--gris)}
+.k{display:inline-block;width:.68em;height:.68em;border-radius:50%;margin-right:.15em;vertical-align:0}
+.hueco{border:2px solid var(--naranja)}
+svg text{font:600 14px "Source Sans 3",system-ui,sans-serif;fill:var(--tinta)}
+svg text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}svg .s{font-weight:400;font-size:13px;fill:var(--gris)}svg .v{font-weight:700;font-size:17px}svg .n{font-weight:600;fill:#b8430a}svg .g{font-weight:700;font-size:34px}
+label{display:block;margin-top:14px;font-size:15px;font-weight:600}
+select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;font-weight:400;padding:9px 10px;min-height:44px;border:1px solid #9a9a9a;border-radius:6px;background:#fff;color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+#res{font-weight:600;min-height:3.1em}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#fff;border:1px solid #cfcfcf;border-radius:6px;padding:8px 11px;font-size:14px;line-height:1.4;box-shadow:0 2px 10px rgba(0,0,0,.1);white-space:pre-line;max-width:260px}
+#tip[hidden]{display:none}
+.fin{max-width:760px;margin:40px auto 0;padding:0 28px 72px}.fin h2{margin-top:44px}
+details{margin-top:28px;border-top:1px solid var(--linea);padding-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}th,td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--linea)}th:first-child,td:first-child{text-align:left}
+footer{margin-top:44px;border-top:1px solid var(--linea);font-size:15px;color:var(--gris)}footer a{color:inherit}
+@media(max-width:860px){#recortes{display:none}.movil{display:grid;gap:14px;margin-top:20px}body{font-size:17px}.historia{display:block;padding:0 18px}
+.lienzo{height:54vh;height:54svh;background:#fff;z-index:2;border-bottom:1px solid var(--linea);margin:0 -18px}
+.paso{min-height:78vh;justify-content:flex-start;padding:28px 0 60px}.cifra{font-size:68px;margin-bottom:10px}}
+</style>
+</head>
+<body>
+<main>
+<div class="historia">
+  <div class="lienzo" id="lienzo"><div id="recortes"></div><div id="nombres"></div><div id="def" role="tooltip" hidden></div><canvas id="c" role="img" aria-label="Puntos que representan los casos"></canvas><svg id="g" aria-hidden="true"></svg></div>
+  <div class="pasos">
+    <section class="paso" data-e="inicio">
+      <div class="portada">
+      <h1>Cuando la IA causa un daño, ¿se sabe quién la desarrolló?</h1>
+      <p>En una estafa con una voz clonada intervienen dos partes: la persona que estafa y la empresa o persona que desarrolló el programa para clonar la voz. Esta página trata de la segunda.</p>
+      <p>He analizado 1.775 casos de daños relacionados con la inteligencia artificial para ver en cuáles se conoce al desarrollador de la herramienta y en cuáles no.</p>
+        <button id="pausa" type="button" aria-pressed="false">Pausar el movimiento</button>
+      </div>
+    </section>
+    <section class="paso" data-e="circulo">
+      <h2><span class="cifra" data-n="1775">1.775</span> <span class="pre de">casos de daños relacionados con la IA</span> <span class="con">forman el catálogo que he analizado</span></h2>
+      <p>Los datos vienen de la AI Incident Database, un catálogo que reúne <strong>noticias sobre daños relacionados con la IA</strong>. Cada punto del gráfico es uno de esos casos.</p>
+      <p>Como se hace a partir de noticias, solo aparecen los casos que publicó algún medio, y el 95&nbsp;% de esas noticias está en inglés. Por eso los resultados describen <strong>lo que ha contado la prensa</strong>, que es solo una parte de lo que ocurre.</p>
+      <div class="movil"></div>
+    </section>
+    <section class="paso" data-e="anios">
+      <h2><span class="pre">Los casos se han multiplicado por</span> <span class="cifra" data-n="4.2" data-d="1">4,2</span> <span class="pre de">entre 2022 y 2025</span> <span class="con">y han pasado de 109 a 463 al año</span></h2>
+      <p>La mayor parte de este aumento viene de los casos en los que <strong>alguien usa la IA para hacer daño</strong>, como las estafas (en <span class="k" style="background:var(--morado)"></span>morado). Entre 2020 y 2022 había unos 27 al año, y desde 2025 son unos 176.</p>
+      <p>Los casos <strong>sin intención</strong>, como el accidente de un coche autónomo (en <span class="k" style="background:var(--verde)"></span>verde), también han aumentado, pero bastante menos: de unos 63 a unos 101 al año.</p>
+      <p class="nota">Una parte de la subida puede deberse a que ahora los casos se añaden antes al catálogo. Los grises están sin clasificar o no encajan en los otros dos grupos.</p>
+      <div class="movil"></div>
+    </section>
+    <section class="paso" data-e="danos">
+      <h2><span class="pre">En el</span> <span class="cifra" data-n="82" data-s=" %">82 %</span> <span class="pre de">de los 412 casos de fraude y manipulación</span> <span class="con">no se sabe qué herramienta se utilizó</span></h2>
+      <p>Son 336 casos en los que <strong>se conoce el engaño, pero no el programa</strong> con el que se hizo. Por ejemplo, se sabe que hubo una videollamada falsa, pero no con qué aplicación se creó.</p>
+      <p>El catálogo los registra con una descripción general, como «desarrolladores de tecnología deepfake», y aquí aparecen como <span class="k hueco"></span><strong>puntos vacíos</strong>.</p>
+      <p class="nota">Pasa el ratón por el nombre de un tipo de daño, o púlsalo, para ver su definición.</p>
+      <div class="movil"></div>
+    </section>
+    <section class="paso" data-e="fallos">
+      <h2><span class="pre">En cambio, en el</span> <span class="cifra" data-n="89" data-s=" %">89 %</span> <span class="pre de">de los 305 fallos del sistema</span> <span class="con">sí se conoce al desarrollador</span></h2>
+      <p>Es decir, de las 305 veces que falló un sistema de IA, <strong>solo en 34 no se sabe quién lo desarrolló</strong>. En los casos de fraude y manipulación ocurría lo contrario.</p>
+      <p>Una posible explicación es que, cuando hay un fallo, <strong>la noticia trata sobre el producto</strong>. Si un coche autónomo tiene un accidente, lo normal es que se diga de qué marca es. En una estafa, la noticia trata sobre el estafador y la víctima, y el programa queda en segundo plano.</p>
+      <div class="movil"></div>
+    </section>
+    <section class="paso" data-e="cuadrante">
+      <h2><span class="pre">Los casos de fraude y manipulación se han multiplicado por</span> <span class="cifra" data-n="14.7" data-d="1">14,7</span> <span class="pre de">desde 2020-2022</span> <span class="con">y son también los que tienen menos información</span></h2>
+      <p>Entre 2020 y 2022 había unos 9 al año, y desde 2025 son unos 127. En el gráfico, <strong>cuanto más arriba</strong> está un círculo, más ha aumentado ese daño, y <strong>cuanto más a la derecha</strong>, más casos tiene sin desarrollador conocido.</p>
+      <p>La información falsa y la desinformación también crecen más que la media. En cambio, <strong>los fallos y la discriminación han bajado</strong>, y son daños en los que casi siempre se conoce al desarrollador.</p>
+      <p class="nota">El tamaño del círculo indica el número de casos, y en naranja están los daños en los que falta el dato en más de la mitad. Solo incluye casos clasificados, y como en 2026 faltan muchos por clasificar, las cifras recientes se quedan cortas.</p>
+      <div class="movil"></div>
+    </section>
+    <section class="paso" data-e="mezcla">
+      <h2><span class="pre">En el</span> <span class="cifra" data-n="58.3" data-d="1" data-s=" %">58,3 %</span> <span class="pre de">de los 509 casos de 2025 y 2026</span> <span class="con">desconocemos quién desarrolló la herramienta, más que nunca</span></h2>
+      <p>Entre 2020 y 2022 este porcentaje era del 17,5&nbsp;%, así que <strong>se ha multiplicado por más de tres</strong>. La subida tiene dos causas.</p>
+      <p>La principal es que <strong>hay más casos de fraude y desinformación</strong>, los dos tipos de daño en los que menos se conoce al desarrollador. Esto explica unas tres cuartas partes de la subida.</p>
+      <p>La otra es que <strong>el desarrollador se identifica menos que antes</strong>, incluso al comparar daños del mismo tipo. En los casos de fraude y manipulación, por ejemplo, antes no se conocía en el 69&nbsp;% y ahora no se conoce en el 88&nbsp;%.</p>
+      <p class="nota">Solo casos clasificados.</p>
+      <div class="movil"></div>
+    </section>
+    <section class="paso" data-e="genero">
+      <h2><span class="pre">En el</span> <span class="cifra" data-n="92" data-s=" %">92 %</span> <span class="pre de">de los 53 casos de contenido sexual falso</span> <span class="con">las víctimas son mujeres o niñas</span></h2>
+      <p>Las imágenes y los vídeos sexuales creados con IA <strong>afectan de forma muy desigual a mujeres y hombres</strong>. Son también casos con poca información, porque en 44 de los 49 con víctimas mujeres o niñas no se conoce al desarrollador.</p>
+      <p>En el resto de los daños <strong>la diferencia es menor</strong>: el dato falta en el 59&nbsp;% de los casos con víctimas mujeres o niñas y en el 55&nbsp;% de los casos con víctimas hombres o niños.</p>
+      <button id="inciertos" type="button" aria-pressed="false">Quitar los casos inciertos</button>
+      <p class="nota" id="res-inc" aria-live="polite" hidden>Sin los casos inciertos quedan 41 casos de contenido sexual falso, todos con víctimas mujeres o niñas. En el resto de los daños, el dato falta en el 57&nbsp;% de los casos de mujeres y en el 50&nbsp;% de los de hombres, aunque de estos solo quedan 22.</p>
+      <p class="nota">Casos desde 2023 con víctimas de un solo género identificado. El catálogo no recoge el género, que se ha asignado mediante reglas a partir del texto. En una revisión manual de 100 casos, las reglas acertaron en el 86&nbsp;% de los asignados a mujeres o niñas y en el 71&nbsp;% de los asignados a hombres o niños, sin contar 7 casos dudosos. Son inciertos los asignados por reglas con menos de un 80&nbsp;% de acierto.</p>
+      <div class="movil"></div>
+    </section>
+    <section class="paso" data-e="explora">
+      <h2>Consulta los casos por tu cuenta</h2>
+      <p>Con estos filtros puedes comprobar lo anterior o centrarte en un tema. El gráfico y el porcentaje cambian con cada selección.</p>
+      <label for="f-dano">Tipo de daño<select id="f-dano"></select></label>
+      <label for="f-gen">Víctimas<select id="f-gen"></select></label>
+      <label for="f-desde">Desde el año<select id="f-desde"></select></label>
+      <p id="res" aria-live="polite"></p>
+      <p class="nota">Al pasar el ratón por un punto se ven los datos del caso, sin nombres de víctimas.</p>
+    </section>
+  </div>
+</div>
+<div class="fin">
+  <h2>Cómo interpretar estos datos</h2>
+  <p>Cuando digo que no se conoce al desarrollador, me refiero a que el dato no está en el catálogo. Es posible que la policía o la víctima lo sepan y que no se haya publicado.</p>
+  <p>El número de casos depende de lo que publican los medios y de lo que se añade al catálogo, de modo que no sirve para calcular cuántos daños causa la IA en total.</p>
+  <details><summary>Ver los datos en una tabla</summary><table id="tabla"><thead><tr><th scope="col">Tipo de daño</th><th scope="col">Casos</th><th scope="col">Sin desarrollador conocido</th><th scope="col">%</th></tr></thead><tbody></tbody></table></details>
+  <footer>
+    <p>Datos: McGregor, S. (2021). Preventing repeated real world AI failures by cataloging incidents: The AI Incident Database. <a href="https://incidentdatabase.ai/">incidentdatabase.ai</a>, copia del 26 de octubre de 2026 (CC BY-SA 4.0). Los tipos de daño y sus definiciones, traducidas y resumidas, son los del MIT AI Risk Repository: Slattery, P. et al. (2024). <a href="https://arxiv.org/abs/2408.12622">arxiv.org/abs/2408.12622</a>.</p>
+    <p>Ilias Jaddi Douieb. Práctica de Visualización de datos, Máster Universitario de Ciencia de Datos (UOC).</p>
+  </footer>
+</div>
+</main>
+<div id="tip" hidden></div>
+<script src="d3.min.js"></script>
+<script src="datos.js"></script>
+<script>
+{
+const DANO=["Fraudes y manipulación","Desinformación a gran escala","Información falsa","Fallos del sistema","Privacidad","Discriminación","Contenido tóxico","Otros tipos","Sin clasificar"];
+const GEN=["Mujeres o niñas","Hombres o niños","Mujeres y hombres","Personas, sin indicar género","Sin personas concretas"];
+const AZUL="#257de0",NAR="#e8611c",MOR="#6a4ce2",VER="#00997a",GRI="#8a8a8a",OSC="#5c5c5c";
+const D=FILAS.map(([id,anio,inten,dano,no,gen,sex,nn,inc],i)=>({i,id,anio,inten,dano,no,gen,sex,nn,inc}));
+const $=id=>document.getElementById(id),caja=$("lienzo"),cv=$("c"),gl=cv.getContext("webgl",{premultipliedAlpha:true,antialias:false}),ctx=gl?null:cv.getContext("2d"),svg=d3.select("#g"),tip=$("tip");
+const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,"."),pct=v=>Math.round(100*v)+" %",dec=(v,n)=>(n==null&&v%1===0?String(v):v.toFixed(n??1)).replace(".",",");
+let W=0,H=0,X0=0,V=0,Z=1,act=[],escena="inicio",tween=null,sinInc=false,vida=0,pausa=false,raf=0,antes=0;
+const rnd=d3.randomLcg(.42),azar=D.map(()=>[rnd(),rnd()]);
+const P=D.map((d,i)=>({x:0,y:0,r:0,a:0,c:[92,92,92],h:0,f:[rnd()*6.28,rnd()*6.28,.35+rnd()*.45,.35+rnd()*.45]}));
+const txt=(x,y,t,cl="",an="start")=>({x,y,t,cl,an});
+
+const rgbs=new Map(),rgb=c=>{let v=rgbs.get(c);if(!v){const q=d3.rgb(c);rgbs.set(c,v=[q.r,q.g,q.b])}return v};
+/* WebGL: la tarjeta gráfica dibuja todos los puntos de una vez. Si no está disponible, se usa canvas 2D */
+const BUF=new Float32Array(D.length*8);let uni;
+function preparaGL(){
+  const sh=(t,c)=>{const q=gl.createShader(t);gl.shaderSource(q,c);gl.compileShader(q);return q},g=gl.createProgram();
+  gl.attachShader(g,sh(gl.VERTEX_SHADER,`attribute vec4 a,b;uniform vec3 v;uniform float z;varying vec4 c;varying vec3 q;
+    void main(){gl_Position=vec4((a.x+v.z)/v.x*2.-1.,1.-a.y/v.y*2.,0.,1.);float d=a.z*2.*z+2.;gl_PointSize=d;c=vec4(b.rgb,a.w);q=vec3(a.z*z,b.a>.5?max(1.,a.z*.42)*z:0.,d);}`));
+  gl.attachShader(g,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec4 c;varying vec3 q;
+    void main(){float d=length(gl_PointCoord-.5)*q.z,o=clamp(q.x-d+.5,0.,1.);if(q.y>0.)o*=clamp(d-q.x+q.y+.5,0.,1.);o*=c.a;gl_FragColor=vec4(c.rgb*o,o);}`));
+  gl.linkProgram(g);gl.useProgram(g);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,BUF.byteLength,gl.DYNAMIC_DRAW);
+  ["a","b"].forEach((n,i)=>{const l=gl.getAttribLocation(g,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,i*16)});
+  uni=[gl.getUniformLocation(g,"v"),gl.getUniformLocation(g,"z")];gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0)}
+if(gl){preparaGL();cv.addEventListener("webglcontextlost",e=>e.preventDefault());cv.addEventListener("webglcontextrestored",()=>{preparaGL();despierta()})}
+function dibuja(s){
+  const m=vida*5,fl=p=>[p.x+m*(Math.sin(s*p.f[2]+p.f[0])+.5*Math.sin(s*p.f[3]*1.7+p.f[1])),p.y+m*(Math.cos(s*p.f[3]+p.f[1])+.5*Math.sin(s*p.f[2]*1.6+p.f[0]))];
+  if(gl){let n=0;for(const p of P){if(p.a<.02||p.r<.1)continue;const [x,y]=fl(p),j=8*n++;BUF[j]=x;BUF[j+1]=y;BUF[j+2]=p.r;BUF[j+3]=p.a;BUF[j+4]=p.c[0]/255;BUF[j+5]=p.c[1]/255;BUF[j+6]=p.c[2]/255;BUF[j+7]=p.h?1:0}
+    gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform3f(uni[0],V,H,X0);gl.uniform1f(uni[1],Z);gl.bufferSubData(gl.ARRAY_BUFFER,0,BUF);gl.drawArrays(gl.POINTS,0,n);return}
+  ctx.clearRect(-X0,0,V,H);
+  for(const p of P){if(p.a<.02||p.r<.1)continue;const [x,y]=fl(p),c=`rgb(${p.c.map(Math.round)})`,g=Math.max(1,p.r*.42);ctx.globalAlpha=p.a;ctx.beginPath();
+    ctx.arc(x,y,p.h?Math.max(.4,p.r-g/2):p.r,0,6.2832);if(p.h){ctx.lineWidth=g;ctx.strokeStyle=c;ctx.stroke()}else{ctx.fillStyle=c;ctx.fill()}}
+}
+/* un único bucle: transición entre escenas y flotación de la portada */
+const mezcla=(p,A,B,k)=>{p.x=A.x+(B.x-A.x)*k;p.y=A.y+(B.y-A.y)*k;p.r=A.r+(B.r-A.r)*k;p.a=A.a+(B.a-A.a)*k;p.c=k>=1?B.c:A.c.map((v,i)=>v+(B.c[i]-v)*k);p.h=k>.5?B.h:A.h};
+function cuadro(t){
+  const dt=Math.min(60,t-antes);antes=t;let sigue=false;
+  if(tween){sigue=true;if(tween(t))tween=null}
+  const flota=escena==="inicio"&&!tween&&!pausa&&!quieto;
+  vida+=((flota?1:0)-vida)*(1-Math.exp(-dt/450));if(!flota&&vida<.004)vida=0;
+  dibuja(t/1000);raf=sigue||flota||vida?requestAnimationFrame(cuadro):0}
+function despierta(){if(!raf){antes=performance.now();raf=requestAnimationFrame(cuadro)}}
+const destino=sal=>P.map((_,i)=>sal[i]?{...sal[i],c:rgb(sal[i].c)}:null);
+/* columnas por año */
+function columnas(lista,anios,agrupa,orden,estilo){
+  const m={t:26,b:34},n=anios.length,g=anios.map(a=>lista.filter(d=>agrupa(d)===a).sort((p,q)=>orden(p)-orden(q)||p.i-q.i));
+  const mx=d3.max(g,x=>x.length)||1;let best=[0,1];
+  for(let c=3;c<=22;c++){const p=Math.min(W*.97/(n*(c+1.6)),(H*.8-m.t-m.b)/(Math.ceil(mx/c)+1),9);if(p>=best[0])best=[p,c]}
+  const [p,c]=best,an=p*(c+1.6),x0=(W-an*n)/2+p*1.3,base=H*.9-m.b,sal={},tx=[];
+  g.forEach((x,k)=>{x.forEach((d,i)=>sal[d.i]={x:x0+k*an+(i%c)*p,y:base-Math.floor(i/c)*p,r:p*.39,a:1,...estilo(d)});
+    const cx=x0+k*an+(c-1)*p/2,corto=an<38;
+    tx.push(txt(cx,base+24,corto&&typeof anios[k]==="number"?"’"+String(anios[k]).slice(2):anios[k],"","middle"));
+    if(x.length)tx.push(txt(cx,base-Math.ceil(x.length/c)*p-5,x.length,"s","middle"))});
+  const col=a=>{const k=anios.indexOf(a),h=g[k]?.length||0;return[x0+k*an+(c-1)*p/2,base-Math.ceil(h/c)*p-20,(c*p)/2]};
+  return {sal,tx,col};
+}
+/* filas: a la izquierda consta, a la derecha no consta */
+function filas(gr,foco,notas=[]){
+  const lado=W>600,lw=lado?195:0,top=62,sep=lado?12:21,hf=(H-top-20)/gr.length,L=gr.map(g=>g.l.filter(d=>!d.no)),N=gr.map(g=>g.l.filter(d=>d.no));
+  const mL=d3.max(L,x=>x.length),mN=d3.max(N,x=>x.length);let best=[0,1];
+  for(let k=2;k<=8;k++){const p=Math.min((hf-sep)/k,(W-lw-74)/(Math.ceil(mL/k)+Math.ceil(mN/k)+3),11);if(p>=best[0])best=[p,k]}
+  const [p,k]=best,cx=lw+(Math.ceil(mL/k)+1.5)*p+4,sal={},alto=Math.min(hf,k*p+sep+10),y0=top+Math.max(0,(H-top-20-alto*gr.length)/2);
+  const tx=[txt(cx-10,y0-22,lado?"Se conoce al desarrollador":"Se conoce","","end"),txt(cx+10,y0-22,"No se conoce")];
+  gr.forEach((g,j)=>{const y=y0+j*alto+(lado?0:17),a=foco==null||foco===j?1:.14;
+    L[j].forEach((d,i)=>sal[d.i]={x:cx-1.4*p-Math.floor(i/k)*p,y:y+(i%k)*p+p/2,r:p*.39,a,c:AZUL,h:0});
+    N[j].forEach((d,i)=>sal[d.i]={x:cx+1.4*p+Math.floor(i/k)*p,y:y+(i%k)*p+p/2,r:p*.4,a,c:NAR,h:1});
+    const n=g.l.length,med=y+k*p/2,o=a<1?.35:1;
+    if(lado){tx.push({...txt(0,med-2,g.n),o,def:g.def},{...txt(0,med+15,fmt(n)+" casos","s"),o})}else tx.push({...txt(8,y-5,g.n+" ("+n+")"),o,def:g.def});
+    tx.push({...txt(cx+1.4*p+Math.ceil(N[j].length/k)*p+8,med+6,n===0?"sin casos":n<20?N[j].length+" de "+n:pct(N[j].length/n),"v"),o});
+    if(lado&&n>=20&&(foco===j||foco==null))tx.push(txt(cx+1.4*p+Math.ceil(N[j].length/k)*p+8,med+23,N[j].length+" de "+n,"s"));
+    if(lado&&foco===j)tx.push(txt(cx-1.4*p-Math.ceil(L[j].length/k)*p-6,y-7,pct(L[j].length/n)+" con desarrollador conocido","v"));
+    if(W>760)for(const z of notas)if(z.j===j)z.t.forEach((q,i)=>tx.push(txt(cx+1.4*p+Math.ceil(N[j].length/k)*p+z.dx,med+4+i*17-(z.t.length-1)*8,q,"n")))});
+  return {sal,tx,ej:[cx,y0-8,y0+alto*gr.length-6]};
+}
+const consta=d=>d.no?{c:NAR,h:1}:{c:AZUL,h:0};
+const porDano=()=>DANO.map((n,k)=>({n,def:k,l:D.filter(d=>d.dano===k)}));
+const E={
+  /* portada: los casos llenan la ventana y dejan libre el texto */
+  inicio(){const sal={},az=d3.randomLcg(.42),c=document.querySelector(".portada").getBoundingClientRect(),m=46,ancho=innerWidth>860;
+    const x1=c.left-m,x2=c.right+m,y1=c.top+scrollY-m,y2=c.bottom+scrollY+m,ra=Math.max(2.6,Math.min(5,Math.sqrt(V*H/D.length)*.1));
+    D.forEach((d,i)=>{let x,y;do{x=az()*V;y=az()*H}while(ancho&&x>x1&&x<x2&&y>y1&&y<y2);sal[i]={x:x-X0,y,r:ra,a:.6,c:d.no?NAR:AZUL,h:d.no}});return{sal,tx:[]}},
+  circulo(){const R=Math.min(W,H)*.43,k=R/Math.sqrt(D.length),sal={};
+    D.forEach((d,i)=>{const r=k*Math.sqrt(i+.5),t=i*2.399963;sal[i]={x:W/2+r*Math.cos(t),y:H/2+r*Math.sin(t),r:k*.52,a:1,c:OSC,h:0}});const q=R*.71,yt=H/2-R*.97;
+    return{sal,li:[`M${W/2+q},${H/2-q}L${W/2+R*.86},${yt+6}`],tx:[txt(W-4,yt,"1 punto = 1 caso","v","end"),txt(0,H/2+R*.9,"95 %","v"),txt(0,H/2+R*.9+18,"de las noticias"),txt(0,H/2+R*.9+35,"está en inglés")]}},
+  anios(){const o=columnas(D,["≤2015",...d3.range(2016,2027)],d=>d.anio<=2015?"≤2015":d.anio,d=>[1,0,2][d.inten],d=>({c:[MOR,VER,GRI][d.inten],h:0}));
+    const [xa,ya]=o.col(2022),[xb,yb,m]=o.col(2025),[xc]=o.col(2026),g=W>600;
+    o.li=[`M${xa},${ya-4}V${yb+14}H${xb-m-8}`,`M${xb-m-15},${yb+9}l7,5l-7,5`];
+    o.tx.push(txt(xa+(g?10:6),yb+4,"×4,2","g"));if(g)o.tx.push(txt(xa+10,yb+34,"de 109 a 463 casos","s"));o.tx.push(txt(xc,H*.9-34+40,g?"hasta octubre":"oct.","s","middle"));
+    const [x6,,m6]=o.col(2016),[,y7]=o.col(2017),[x9]=o.col(2019),yk=y7-8;o.li.push(`M${x6-m6},${yk+7}v-7H${x9+m6}v7`);o.tx.push(txt((x6+x9)/2,yk-9,g?"Entre 41 y 51 casos al año":"41 a 51 al año","n","middle"));
+    const y26=o.col(2026)[1];if(g)o.tx.push(txt(xc,y26-19,"65 % sin","n","middle"),txt(xc,y26-3,"clasificar","n","middle"));
+    o.mk=[[MOR,"Con intención de hacer daño"],[VER,"Sin intención"],[GRI,"Sin clasificar u otros"]];return o},
+  danos(){return filas(porDano(),null,[{j:1,dx:86,t:["← En estos dos primeros tipos, el dato","falta en más de la mitad de los casos"]}])},
+  fallos(){return filas(porDano(),3)},
+  cuadrante(){const g=W>600,l=g?64:46,r=W-(g?24:12),t=H*.1,b=H*.86,x=d3.scaleLinear([0,95],[l,r]),y=d3.scaleLog([.09,28],[b,t]),k=Math.max(.95,(r-l)*.0019),sal={},tx=[],ci=[];
+    const cre=v=>v>=1?"×"+dec(v,1):"−"+Math.round(100*(1-v))+" %";
+    for(const [d,px,py] of CUAD){const q=D.filter(e=>e.dano===d),cx=x(px),cy=y(py),R=k*Math.sqrt(q.length);
+      for(const e of q)sal[e.i]={x:cx,y:cy,r:1,a:0,...consta(e)};
+      ci.push({x:cx,y:cy,r:R,c:px>50?NAR:AZUL});
+      const n=g?DANO[d]:["Fraudes","Desinformación","Info. falsa","Fallos","Privacidad","Discriminación","Cont. tóxico"][d],m=cre(py)+" y "+pct(q.filter(e=>e.no).length/q.length)+" sin desarrollador";
+      const [ax,ay,an]=d===0?[cx+(g?R:12),cy+R+18,"end"]:d===6?[cx-R,cy+R+17,"start"]:d===1&&g?[cx+R,cy+R+18,"middle"]:[cx+R+8,cy-1,"start"];
+      if(g)tx.push(txt(ax,ay,n,"",an),txt(ax,ay+16,m,"s",an));
+      else tx.push(d<2?txt(cx-R-6,cy+5,n+" "+cre(py),"","end"):d===6?txt(cx-R,cy+R+15,n+" "+cre(py)):txt(cx+R+6,cy+5,n+" "+cre(py)))}
+    const mx=x(MEDIA[0]),my=y(MEDIA[1]);
+    for(const v of[0,25,50,75])tx.push(txt(x(v),b+20,v+" %","s","middle"));for(const [v,n] of[[20,"×20"],[5,"×5"],[1,"igual"],[.2,"−80 %"]])tx.push(txt(l-8,y(v)+4,n,"s","end"));
+    tx.push(txt(r,b+40,g?"Casos sin desarrollador conocido →":"Sin desarrollador conocido →","","end"),txt(0,t-26,"↑ Cambio en los casos por año"),...(g?[txt(r-8,t+20,"Crecen más y falta más el dato","v","end")]:[]),txt(mx+6,g?b-10:b-60,"media","s"),txt(r-6,my+16,"media ×"+dec(MEDIA[1]),"s","end"),txt(r-6,y(1)+18,g?"↓ Debajo de esta línea hay menos casos que antes":"↓ menos casos","n","end"));
+    return{sal,tx,ci,li:[`M${l},${b}H${r}`,`M${l},${b}V${t}`],pu:[`M${mx},${b}V${t}`,`M${l},${my}H${r}`,`M${l},${y(1)}H${r}`],zona:[mx,t,r-mx,my-t]}},
+  mezcla(){const g=W>600,m=MEZCLA,w=g?Math.min(150,W*.17):66,x1=g?W*.07:4,x2=x1+w+(g?W*.09:26),xt=x2+w+(g?30:24),b=H*.86,u=(b-H*.14)/62,NA="#f59a68",NB="#f9c3a8";
+    const seg=[[0,m[0],NAR,[]],
+      [m[0],m[1],NB,g?["El desarrollador se identifica menos","Explica una cuarta parte de la subida. Por ejemplo,","en fraude no se conocía en el 69 % y ahora en el 88 %"]:["Se identifica menos","Una cuarta parte de la subida"]],
+      [m[1],m[2],NA,g?["Hay más casos de fraude y desinformación","Explica tres cuartas partes de la subida, porque son los","daños en los que menos se conoce al desarrollador"]:["Más fraude","y más desinformación.","Tres cuartas partes de la subida"]]];
+    const y1=b-m[0]*u,y2=b-m[2]*u,xm=x1+w/2;
+    return{sal:{},ba:[{x:x1,w,y:b-m[0]*u,h:m[0]*u,c:NAR},...seg.map(([a,c,f])=>({x:x2,w,y:b-c*u+(c<m[2]?2:0),h:(c-a)*u-(c<m[2]?2:0),c:f}))],
+      li:[`M${x1-4},${b}H${x2+w+4}`,`M${xm},${y1-30}V${y2+16}H${x2-9}`,`M${x2-16},${y2+11}l7,5l-7,5`,...seg.slice(1).map(([a,c])=>`M${x2+w+7},${b-c*u+4}h7V${b-a*u-4}h-7`)],pu:[`M${x1+w},${b-m[0]*u}H${x2}`],
+      tx:[txt(x1+w/2,b-m[0]*u-10,dec(m[0],1)+" %","v","middle"),txt(x2+w/2,b-m[2]*u-10,dec(m[2],1)+" %","v","middle"),txt(x1+w/2,b+22,"2020-22","","middle"),txt(x2+w/2,b+22,"2025-26","","middle"),txt(x1,H*.14-38,"Casos sin desarrollador conocido"),txt(xm+(g?8:4),y2+6,"×3,3",g?"g":"v"),
+        ...seg.flatMap(([a,c,,q])=>q.map((t,i)=>txt(xt,b-(a+c)/2*u-(q.length-1)*9+i*18+5,t,i?"s":"v")))]}},
+  genero(){const r=D.filter(d=>d.anio>=2023&&!(sinInc&&d.inc)),g=[];for(const s of[1,0])for(const k of[0,1])g.push({n:(k?"Hombres":"Mujeres")+(s?", sexual falso":", otros daños"),l:r.filter(d=>d.gen===k&&d.sex===s)});return filas(g,null,[{j:2,dx:82,t:["En los otros","daños la diferencia","es menor"]}])},
+  explora(){const a=+$("f-desde").value,l=filtra();return columnas(l,a<=2015?["≤2015",...d3.range(2016,2027)]:d3.range(a,2027),d=>a<=2015&&d.anio<=2015?"≤2015":d.anio,d=>d.no,consta)}
+};
+const DEF=[
+  "Uso de la IA para obtener ventaja sobre otras personas mediante engaños, estafas, chantaje o manipulación. Incluye suplantar a alguien para conseguir dinero, el plagio y la creación de imágenes humillantes o sexuales.",
+  "Uso de la IA para hacer campañas de desinformación a gran escala, vigilancia maliciosa, censura o propaganda, con el fin de manipular la política, la opinión pública o el comportamiento.",
+  "Sistemas de IA que, sin intención, generan o difunden información incorrecta o engañosa y pueden llevar a creencias equivocadas.",
+  "Sistemas de IA que no funcionan de forma fiable o eficaz en distintas condiciones, con errores que pueden tener consecuencias graves.",
+  "Sistemas de IA que memorizan y filtran datos personales sensibles, o que deducen información privada de una persona sin su consentimiento.",
+  "Trato desigual de la IA a personas o grupos, a menudo por raza, género u otras características sensibles, con resultados o representaciones injustas.",
+  "IA que expone a los usuarios a contenido dañino, abusivo o inapropiado, como discursos de odio, violencia, extremismo o actos ilegales.",
+  "Reúne el resto de las categorías, con pocos casos cada una. Las más numerosas son el uso excesivo o inseguro de la IA y el rendimiento desigual entre grupos.",
+  "Casos a los que el catálogo todavía no ha asignado un tipo de daño. La mayoría son de 2026."];
+function define(b,d){const c=$("def");c.replaceChildren();const t=document.createElement("b");t.textContent=DANO[d];c.append(t,DEF[d]);c.hidden=false;
+  const x=Math.min(b.offsetLeft,W-c.offsetWidth-4),y=b.offsetTop+b.offsetHeight+4;c.style.left=Math.max(0,x)+"px";c.style.top=(y+c.offsetHeight>H-6?b.offsetTop-c.offsetHeight-4:y)+"px"}
+function nombres(tx,ya){$("def").hidden=true;$("nombres").replaceChildren(...tx.filter(t=>t.def!=null).map(t=>{const b=document.createElement("button");b.type="button";b.className="def";b.textContent=t.t;b.setAttribute("aria-describedby","def");
+  b.style.left=t.x+"px";b.style.top=t.y-17+"px";const o=Math.max(t.o??1,.55);if(!ya&&!quieto)b.animate([{opacity:0},{opacity:0,offset:.7},{opacity:o}],{duration:1150});b.style.opacity=o;
+  for(const e of["pointerenter","focus","click"])b.addEventListener(e,()=>define(b,t.def));for(const e of["pointerleave","blur"])b.addEventListener(e,()=>$("def").hidden=true);return b}))}
+addEventListener("keydown",e=>{if(e.key==="Escape")$("def").hidden=true});
+const RECORTES={
+  danos:[["CNN, 4 de febrero de 2024","Finance worker pays out $25 million after video call with deepfake ‘chief financial officer’","Un empleado paga 25 millones de dólares tras una videollamada con un falso director financiero.","No se conoce al desarrollador","https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html",1]],
+  fallos:[["CNN, 21 de diciembre de 2022","Tesla ‘full self-driving’ triggered an eight-car crash, a driver tells police","La conducción autónoma de Tesla causó un choque de ocho coches, según dijo un conductor a la policía.","La marca está en el titular","https://www.cnn.com/2022/12/21/business/tesla-fsd-8-car-crash/index.html",0],
+    ["The Guardian, 24 de julio de 2022","Chess robot grabs and breaks finger of seven-year-old opponent","Un robot de ajedrez rompe el dedo a su rival de siete años.","Uno de los 34 fallos sin desarrollador conocido","https://www.theguardian.com/sport/2022/jul/24/chess-robot-grabs-and-breaks-finger-of-seven-year-old-opponent-moscow",1]],
+  genero:[["CNN, 20 de septiembre de 2023","Outcry in Spain as artificial intelligence used to create fake naked images of underage girls","Indignación en España por el uso de IA para crear desnudos falsos de chicas menores.","No se conoce al desarrollador","https://www.cnn.com/2023/09/20/europe/spain-deepfake-images-investigation-scli-intl/index.html",1]]};
+const ficha=([f,t,es,n,u,h])=>{const a=document.createElement("a");a.className="recorte";a.href=u;a.target="_blank";a.rel="noopener";
+  const m=(k,x,l)=>{const e=document.createElement(k);e.textContent=x;if(l)e.lang=l;a.append(e);return e};m("small",f);m("b",t,"en");m("span",es);
+  const e=m("em"," "+n),i=document.createElement("span");i.className="k"+(h?" hueco":"");if(!h)i.style.background=AZUL;e.prepend(i);return a};
+function pega(e){if($("recortes").dataset.e===e)return;$("recortes").dataset.e=e;$("recortes").replaceChildren(...(RECORTES[e]||[]).map(ficha))}
+for(const e in RECORTES)document.querySelector(`[data-e=${e}] .movil`).append(...RECORTES[e].map(ficha));
+function filtra(){const t=$("f-dano").value,g=$("f-gen").value,a=+$("f-desde").value;return D.filter(d=>(t===""||d.dano==t)&&(g===""||d.gen==g)&&(a<=2015||d.anio>=a))}
+
+function pon(e,ya){
+  escena=e;tip.hidden=true;const {sal,tx,ej,ba,ci,li=[],pu=[],mk,zona}=E[e]();pega(e);
+  act=D.filter(d=>sal[d.i]&&sal[d.i].a>.5);const F=destino(sal);let dur=0;
+  if(ya||quieto){tween=null;P.forEach((p,i)=>F[i]?mezcla(p,p,F[i],1):p.a=0)}
+  else{const ini=P.map(p=>({...p})),t0=performance.now(),lej=P.map((p,i)=>F[i]&&p.a>.02?Math.hypot(F[i].x-p.x,F[i].y-p.y):0);
+    const q=P.map((_,i)=>azar[i][0]*120),u=lej.map(l=>1000+Math.min(900,l*.7)),fin=d3.max(q,(v,i)=>v+u[i]);dur=fin*.6;
+    tween=t=>{P.forEach((p,i)=>{const z=Math.min(1,Math.max(0,(t-t0-q[i])/u[i])),A=ini[i],B=F[i]||{...A,a:0};mezcla(p,A.a>.02?A:{...B,a:0},B,d3.easeSinInOut(z))});return t-t0>=fin}}
+  despierta();
+  svg.selectAll("*").interrupt().remove();
+  const T=svg.append("g").attr("opacity",0);T.transition().delay(dur).duration(dur?400:0).attr("opacity",1);
+  if(ej)T.append("line").attr("x1",ej[0]).attr("x2",ej[0]).attr("y1",ej[1]).attr("y2",ej[2]).attr("stroke","#cfcfcf");
+  if(zona)T.append("rect").attr("x",zona[0]).attr("y",zona[1]).attr("width",zona[2]).attr("height",zona[3]).attr("fill",NAR).attr("fill-opacity",.07);
+  if(ba)svg.insert("g","g").selectAll("rect").data(ba).join("rect").attr("x",b=>b.x).attr("width",b=>b.w).attr("fill",b=>b.c).attr("y",b=>b.y+b.h).attr("height",0).transition().delay((b,i)=>dur?250+i*350:0).duration(dur*.7).attr("y",b=>b.y).attr("height",b=>b.h);
+  T.selectAll("path").data([...li.map(d=>[d,0]),...pu.map(d=>[d,1])]).join("path").attr("d",d=>d[0]).attr("fill","none").attr("stroke",d=>d[1]?"#a9a9a9":"#191919").attr("stroke-width",1.2).attr("stroke-dasharray",d=>d[1]?"4 4":null);
+  if(ci)svg.insert("g","g").selectAll("circle").data(ci).join("circle").attr("cx",c=>c.x).attr("cy",c=>c.y).attr("fill",c=>c.c).attr("stroke","#fff").attr("stroke-width",1.5).attr("r",0).transition().delay(dur*.7).duration(dur*.6).attr("r",c=>c.r);
+  if(mk)mk.forEach(([c,t],i)=>{T.append("circle").attr("cx",8).attr("cy",H*.1+i*22).attr("r",5).attr("fill",c);tx.push(txt(20,H*.1+5+i*22,t))});
+  nombres(tx,ya);T.selectAll("text").data(tx.filter(t=>t.def==null)).join("text").attr("x",t=>t.x).attr("y",t=>t.y).attr("class",t=>t.cl).attr("text-anchor",t=>t.an).attr("opacity",t=>t.o??1).text(t=>t.t);
+  if(e==="explora"){const l=filtra(),n=l.filter(d=>d.no).length;$("res").textContent=l.length?fmt(l.length)+(l.length===1?" caso. ":" casos. ")+(l.length<20?"No se conoce al desarrollador en "+n+".":"No se conoce al desarrollador en el "+pct(n/l.length)+"."):"No hay ningún caso con esos filtros."}
+}
+function cuenta(s){const c=s.querySelector(".cifra");if(!c||quieto||c.dataset.ok)return;c.dataset.ok=1;const n=+c.dataset.n,u=(c.dataset.s||"").replace(" ","\u00a0"),pre=c.dataset.p||"",nd=+c.dataset.d||0;
+  const t=d3.timer(ms=>{const k=Math.min(1,ms/1100);const v=n*d3.easeCubicOut(k);c.textContent=pre+(nd?dec(v,nd):fmt(v))+u;if(k===1)t.stop()})}
+function mide(){const b=caja.getBoundingClientRect(),z=devicePixelRatio||1,v=document.documentElement.clientWidth;
+  if([b.width-W,b.height-H,b.left-X0,v-V].every(q=>Math.abs(q)<1))return;W=b.width;H=b.height;X0=b.left;V=v;
+  cv.style.left=-X0+"px";cv.style.width=V+"px";cv.width=V*z;cv.height=H*z;Z=z;if(ctx)ctx.setTransform(z,0,0,z,X0*z,0);
+  svg.attr("viewBox",`0 0 ${W} ${H}`);pon(escena,true)}
+
+const op=(id,xs)=>xs.forEach(([v,t])=>$(id).add(new Option(t,v)));
+op("f-dano",[["","Todos"],...DANO.map((t,i)=>[i,t])]);op("f-gen",[["","Todas"],...GEN.map((t,i)=>[i,t])]);op("f-desde",[[2015,"Todos los años"],...d3.range(2016,2027).map(a=>[a,a])]);
+for(const s of document.querySelectorAll("select"))s.addEventListener("change",()=>pon("explora"));
+const tb=document.querySelector("#tabla tbody");
+[...porDano(),{n:"Total",l:D}].forEach(g=>{const f=tb.insertRow(),n=g.l.filter(d=>d.no).length;[g.n,fmt(g.l.length),fmt(n),pct(n/g.l.length)].forEach(t=>f.insertCell().textContent=t)});
+
+caja.addEventListener("pointermove",ev=>{const b=caja.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;let m=null,md=100;
+  for(const d of act){const p=P[d.i],q=(p.x-x)**2+(p.y-y)**2;if(q<md){md=q;m=d}}
+  if(!m||escena==="inicio"){tip.hidden=true;return}
+  tip.textContent=`Caso ${m.id}, ${m.anio}\n${DANO[m.dano]}\n${m.no?"No se conoce al desarrollador":"Se conoce al desarrollador"}\n${m.nn===1?"1 noticia":m.nn+" noticias"}`;
+  tip.hidden=false;tip.style.left=Math.min(ev.clientX+14,innerWidth-270)+"px";tip.style.top=Math.min(ev.clientY+14,innerHeight-130)+"px"});
+caja.addEventListener("pointerleave",()=>tip.hidden=true);
+addEventListener("scroll",()=>tip.hidden=true,{passive:true});
+
+$("inciertos").addEventListener("click",()=>{sinInc=!sinInc;$("inciertos").textContent=sinInc?"Mostrar todos los casos":"Quitar los casos inciertos";$("inciertos").setAttribute("aria-pressed",sinInc);$("res-inc").hidden=!sinInc;if(escena==="genero")pon("genero")});
+$("pausa").addEventListener("click",()=>{pausa=!pausa;$("pausa").textContent=pausa?"Reanudar el movimiento":"Pausar el movimiento";$("pausa").setAttribute("aria-pressed",pausa);despierta()});
+const vista=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cuenta(e.target);if(e.target.dataset.e!==escena)pon(e.target.dataset.e)}},{rootMargin:innerWidth<=860?"-74% 0px -25% 0px":"-50% 0px -49% 0px"});
+for(const s of document.querySelectorAll(".paso"))vista.observe(s);
+const talla=new ResizeObserver(mide);talla.observe(caja);addEventListener("resize",mide);mide();document.fonts?.ready.then(()=>{if(escena==="inicio")pon("inicio",true)});
+}
+</script>
+</body>
+</html>

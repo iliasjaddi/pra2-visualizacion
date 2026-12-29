@@ -1,0 +1,6 @@
+# datos originales y tablas intermedias: contienen textos de prensa y nombres de personas
+datos/raw/
+datos/procesados/
+datos/validacion/
+__pycache__/
+.DS_Store
