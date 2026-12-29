@@ -34,6 +34,7 @@ python generar.py
 - `docs/`: página, datos derivados y biblioteca D3 7.9.0.
 - `src/`: preparación de datos, cálculo de variables y validaciones.
 - [`diccionario.md`](diccionario.md): definición de variables, fórmulas, limitaciones y resultados de la validación.
+- [`uso_ia.md`](uso_ia.md): declaración de uso de inteligencia artificial generativa.
 - `datos/validacion_genero.csv`: etiquetas y pesos de la revisión manual de 100 incidentes.
 - `datos/wikidata_desarrolladores.csv`: tipo de entidad y país del desarrollador, cuando consta en Wikidata.
 
