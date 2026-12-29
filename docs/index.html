@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuando la IA causa un daño, ¿se sabe quién la desarrolló?</title>
+<title>Desarrolladores de IA en los incidentes documentados</title>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--tinta:#191919;--gris:#5c5c5c;--linea:#e3e3e3;--azul:#257de0;--naranja:#e8611c;--morado:#6a4ce2;--verde:#00997a}
@@ -60,78 +60,77 @@ footer{margin-top:44px;border-top:1px solid var(--linea);font-size:15px;color:va
   <div class="pasos">
     <section class="paso" data-e="inicio">
       <div class="portada">
-      <h1>Cuando la IA causa un daño, ¿se sabe quién la desarrolló?</h1>
-      <p>En una estafa con una voz clonada intervienen dos partes: la persona que estafa y la empresa o persona que desarrolló el programa para clonar la voz. Esta página trata de la segunda.</p>
-      <p>He analizado 1.775 casos de daños relacionados con la inteligencia artificial para ver en cuáles se conoce al desarrollador de la herramienta y en cuáles no.</p>
+        <h1>Desarrolladores de IA en los incidentes documentados</h1>
+        <p>Esta visualización compara en qué tipos de incidentes la AI Incident Database identifica al desarrollador del sistema y cómo varía esa proporción entre periodos.</p>
+        <p>En una estafa con voz clonada, quien usa el programa y quien lo desarrolla pueden ser personas distintas. El análisis se centra en quien lo desarrolla.</p>
         <button id="pausa" type="button" aria-pressed="false">Pausar el movimiento</button>
       </div>
     </section>
     <section class="paso" data-e="circulo">
-      <h2><span class="cifra" data-n="1775">1.775</span> <span class="pre de">casos de daños relacionados con la IA</span> <span class="con">forman el catálogo que he analizado</span></h2>
-      <p>Los datos vienen de la AI Incident Database, un catálogo que reúne <strong>noticias sobre daños relacionados con la IA</strong>. Cada punto del gráfico es uno de esos casos.</p>
-      <p>Como se hace a partir de noticias, solo aparecen los casos que publicó algún medio, y el 95&nbsp;% de esas noticias está en inglés. Por eso los resultados describen <strong>lo que ha contado la prensa</strong>, que es solo una parte de lo que ocurre.</p>
+      <h2><span class="cifra" data-n="1775">1.775</span> <span class="pre de">incidentes analizados</span></h2>
+      <p>Cada punto representa un incidente de la copia del 26 de octubre de 2026 de la AI Incident Database, tras eliminar los duplicados.</p>
+      <p>El 95&nbsp;% de las noticias vinculadas a esos incidentes está en inglés. La cobertura periodística y la selección del catálogo limitan qué casos se observan.</p>
       <div class="movil"></div>
     </section>
     <section class="paso" data-e="anios">
-      <h2><span class="pre">Los casos se han multiplicado por</span> <span class="cifra" data-n="4.2" data-d="1">4,2</span> <span class="pre de">entre 2022 y 2025</span> <span class="con">y han pasado de 109 a 463 al año</span></h2>
-      <p>La mayor parte de este aumento viene de los casos en los que <strong>alguien usa la IA para hacer daño</strong>, como las estafas (en <span class="k" style="background:var(--morado)"></span>morado). Entre 2020 y 2022 había unos 27 al año, y desde 2025 son unos 176.</p>
-      <p>Los casos <strong>sin intención</strong>, como el accidente de un coche autónomo (en <span class="k" style="background:var(--verde)"></span>verde), también han aumentado, pero bastante menos: de unos 63 a unos 101 al año.</p>
-      <p class="nota">Una parte de la subida puede deberse a que ahora los casos se añaden antes al catálogo. Los grises están sin clasificar o no encajan en los otros dos grupos.</p>
+      <h2><span class="pre">El recuento de 2025 fue</span> <span class="cifra" data-n="4.2" data-d="1">4,2</span> <span class="pre de">veces el de 2022</span></h2>
+      <p>El catálogo pasó de 109 incidentes ocurridos en 2022 a 463 en 2025. El mayor aumento del recuento corresponde a los casos clasificados como intencionales.</p>
+      <p>Al comparar 2020–2022 con 2025–octubre de 2026, los casos intencionales (<span class="k" style="background:var(--morado)"></span>morado) pasaron de unos 27 a 176 al año. Los no intencionales (<span class="k" style="background:var(--verde)"></span>verde) pasaron de unos 63 a 101 al año.</p>
+      <p class="nota">Los casos en gris no tienen intención clasificada o figuran como «otra». Los datos de 2026 llegan al 22 de octubre. Los recuentos del catálogo no miden la incidencia total.</p>
       <div class="movil"></div>
     </section>
     <section class="paso" data-e="danos">
-      <h2><span class="pre">En el</span> <span class="cifra" data-n="82" data-s=" %">82 %</span> <span class="pre de">de los 412 casos de fraude y manipulación</span> <span class="con">no se sabe qué herramienta se utilizó</span></h2>
-      <p>Son 336 casos en los que <strong>se conoce el engaño, pero no el programa</strong> con el que se hizo. Por ejemplo, se sabe que hubo una videollamada falsa, pero no con qué aplicación se creó.</p>
-      <p>El catálogo los registra con una descripción general, como «desarrolladores de tecnología deepfake», y aquí aparecen como <span class="k hueco"></span><strong>puntos vacíos</strong>.</p>
-      <p class="nota">Pasa el ratón por el nombre de un tipo de daño, o púlsalo, para ver su definición.</p>
+      <h2><span class="pre">En el</span> <span class="cifra" data-n="82" data-s=" %">82 %</span> <span class="pre de">de los casos de fraude y manipulación</span> <span class="con">no consta el desarrollador</span></h2>
+      <p>En 336 de los 412 casos, el catálogo no indica un desarrollador o da una descripción genérica, como «desarrolladores de tecnología deepfake».</p>
+      <p>Los <span class="k hueco"></span>puntos sin relleno indican que el desarrollador no consta en el catálogo, aunque la herramienta pueda estar identificada.</p>
+      <p class="nota">Para consultar la definición de un tipo de daño, selecciona su nombre con el puntero o el teclado.</p>
       <div class="movil"></div>
     </section>
     <section class="paso" data-e="fallos">
-      <h2><span class="pre">En cambio, en el</span> <span class="cifra" data-n="89" data-s=" %">89 %</span> <span class="pre de">de los 305 fallos del sistema</span> <span class="con">sí se conoce al desarrollador</span></h2>
-      <p>Es decir, de las 305 veces que falló un sistema de IA, <strong>solo en 34 no se sabe quién lo desarrolló</strong>. En los casos de fraude y manipulación ocurría lo contrario.</p>
-      <p>Una posible explicación es que, cuando hay un fallo, <strong>la noticia trata sobre el producto</strong>. Si un coche autónomo tiene un accidente, lo normal es que se diga de qué marca es. En una estafa, la noticia trata sobre el estafador y la víctima, y el programa queda en segundo plano.</p>
+      <h2><span class="pre">En el</span> <span class="cifra" data-n="89" data-s=" %">89 %</span> <span class="pre de">de los 305 fallos del sistema</span> <span class="con">consta el desarrollador</span></h2>
+      <p>En 34 de los 305 casos no consta. La cobertura de los fallos podría prestar más atención al producto que la de los fraudes, pero este análisis no lo comprueba.</p>
       <div class="movil"></div>
     </section>
     <section class="paso" data-e="cuadrante">
-      <h2><span class="pre">Los casos de fraude y manipulación se han multiplicado por</span> <span class="cifra" data-n="14.7" data-d="1">14,7</span> <span class="pre de">desde 2020-2022</span> <span class="con">y son también los que tienen menos información</span></h2>
-      <p>Entre 2020 y 2022 había unos 9 al año, y desde 2025 son unos 127. En el gráfico, <strong>cuanto más arriba</strong> está un círculo, más ha aumentado ese daño, y <strong>cuanto más a la derecha</strong>, más casos tiene sin desarrollador conocido.</p>
-      <p>La información falsa y la desinformación también crecen más que la media. En cambio, <strong>los fallos y la discriminación han bajado</strong>, y son daños en los que casi siempre se conoce al desarrollador.</p>
-      <p class="nota">El tamaño del círculo indica el número de casos, y en naranja están los daños en los que falta el dato en más de la mitad. Solo incluye casos clasificados, y como en 2026 faltan muchos por clasificar, las cifras recientes se quedan cortas.</p>
+      <h2><span class="pre">El recuento anual de fraude y manipulación se multiplicó por</span> <span class="cifra" data-n="14.7" data-d="1">14,7</span></h2>
+      <p>Pasó de unos 9 casos al año en 2020–2022 a unos 127 en 2025–octubre de 2026. La desinformación y la información falsa también aumentaron más que el conjunto de casos clasificados. El recuento anual de fallos del sistema y de discriminación disminuyó.</p>
+      <p>La altura indica el cambio en el recuento anual (escala logarítmica). Hacia la derecha aumenta el porcentaje de casos en los que no consta el desarrollador.</p>
+      <p class="nota">El área de cada círculo representa el total de casos de la categoría en el catálogo. En naranja, categorías en las que no consta el desarrollador en más de la mitad de los casos. Se excluyen los incidentes sin tipo de daño asignado, frecuentes en 2026.</p>
       <div class="movil"></div>
     </section>
     <section class="paso" data-e="mezcla">
-      <h2><span class="pre">En el</span> <span class="cifra" data-n="58.3" data-d="1" data-s=" %">58,3 %</span> <span class="pre de">de los 509 casos de 2025 y 2026</span> <span class="con">desconocemos quién desarrolló la herramienta, más que nunca</span></h2>
-      <p>Entre 2020 y 2022 este porcentaje era del 17,5&nbsp;%, así que <strong>se ha multiplicado por más de tres</strong>. La subida tiene dos causas.</p>
-      <p>La principal es que <strong>hay más casos de fraude y desinformación</strong>, los dos tipos de daño en los que menos se conoce al desarrollador. Esto explica unas tres cuartas partes de la subida.</p>
-      <p>La otra es que <strong>el desarrollador se identifica menos que antes</strong>, incluso al comparar daños del mismo tipo. En los casos de fraude y manipulación, por ejemplo, antes no se conocía en el 69&nbsp;% y ahora no se conoce en el 88&nbsp;%.</p>
-      <p class="nota">Solo casos clasificados.</p>
+      <h2><span class="cifra" data-n="58.3" data-d="1" data-s=" %">58,3 %</span> <span class="pre de">de casos clasificados sin desarrollador identificado en 2025–octubre de 2026</span></h2>
+      <p>Son 297 de 509 casos. En 2020–2022 eran 48 de 274 (17,5&nbsp;%).</p>
+      <p>Unas tres cuartas partes del aumento se asocian al cambio en el peso de los tipos de daño. El fraude y la desinformación ganaron peso, y en ambas categorías es frecuente que no conste el desarrollador.</p>
+      <p>El resto corresponde a cambios dentro de los tipos de daño. En fraude y manipulación, por ejemplo, la proporción sin desarrollador pasó del 69&nbsp;% al 88&nbsp;%.</p>
+      <p class="nota">La descomposición toma como referencia 2020–2022. El reparto depende de esa elección y no demuestra causalidad.</p>
       <div class="movil"></div>
     </section>
     <section class="paso" data-e="genero">
-      <h2><span class="pre">En el</span> <span class="cifra" data-n="92" data-s=" %">92 %</span> <span class="pre de">de los 53 casos de contenido sexual falso</span> <span class="con">las víctimas son mujeres o niñas</span></h2>
-      <p>Las imágenes y los vídeos sexuales creados con IA <strong>afectan de forma muy desigual a mujeres y hombres</strong>. Son también casos con poca información, porque en 44 de los 49 con víctimas mujeres o niñas no se conoce al desarrollador.</p>
-      <p>En el resto de los daños <strong>la diferencia es menor</strong>: el dato falta en el 59&nbsp;% de los casos con víctimas mujeres o niñas y en el 55&nbsp;% de los casos con víctimas hombres o niños.</p>
+      <h2><span class="pre">Entre los casos de contenido sexual sintético con un solo género asignado, el</span> <span class="cifra" data-n="92" data-s=" %">92 %</span> <span class="pre de">corresponde a mujeres o niñas</span></h2>
+      <p>En el recuento inicial (desde 2023), 49 de los 53 casos de ese grupo corresponden a mujeres o niñas. En 44 de esos 49 no consta el desarrollador.</p>
+      <p>Sin contenido sexual sintético, no consta el desarrollador en el 59&nbsp;% de los casos asignados a mujeres o niñas y en el 55&nbsp;% de los asignados a hombres o niños.</p>
       <button id="inciertos" type="button" aria-pressed="false">Quitar los casos inciertos</button>
-      <p class="nota" id="res-inc" aria-live="polite" hidden>Sin los casos inciertos quedan 41 casos de contenido sexual falso, todos con víctimas mujeres o niñas. En el resto de los daños, el dato falta en el 57&nbsp;% de los casos de mujeres y en el 50&nbsp;% de los de hombres, aunque de estos solo quedan 22.</p>
-      <p class="nota">Casos desde 2023 con víctimas de un solo género identificado. El catálogo no recoge el género, que se ha asignado mediante reglas a partir del texto. En una revisión manual de 100 casos, las reglas acertaron en el 86&nbsp;% de los asignados a mujeres o niñas y en el 71&nbsp;% de los asignados a hombres o niños, sin contar 7 casos dudosos. Son inciertos los asignados por reglas con menos de un 80&nbsp;% de acierto.</p>
+      <p class="nota" id="res-inc" aria-live="polite" hidden>Al excluir las asignaciones inciertas quedan 41 casos de contenido sexual sintético, todos asignados a mujeres o niñas. Entre los casos sin ese contenido, el desarrollador no consta en el 57&nbsp;% de los asignados a mujeres o niñas y en el 50&nbsp;% de los asignados a hombres o niños (22 casos en este último grupo).</p>
+      <p class="nota">El género se asigna mediante reglas a partir del texto. Se cuentan incidentes, no víctimas. En una revisión manual a ciegas de 100 casos, la concordancia ponderada fue del 86&nbsp;% para las asignaciones a mujeres o niñas y del 71&nbsp;% para las de hombres o niños, tras excluir 7 casos dudosos. El filtro actualiza el gráfico sin las asignaciones hechas con reglas cuyo acierto fue inferior al 80&nbsp;%.</p>
       <div class="movil"></div>
     </section>
     <section class="paso" data-e="explora">
-      <h2>Consulta los casos por tu cuenta</h2>
-      <p>Con estos filtros puedes comprobar lo anterior o centrarte en un tema. El gráfico y el porcentaje cambian con cada selección.</p>
+      <h2>Consulta de incidentes</h2>
+      <p>Filtra por tipo de daño, género asignado a las víctimas y año de inicio. El resultado resume los incidentes seleccionados.</p>
       <label for="f-dano">Tipo de daño<select id="f-dano"></select></label>
-      <label for="f-gen">Víctimas<select id="f-gen"></select></label>
+      <label for="f-gen">Género asignado a las víctimas<select id="f-gen"></select></label>
       <label for="f-desde">Desde el año<select id="f-desde"></select></label>
       <p id="res" aria-live="polite"></p>
-      <p class="nota">Al pasar el ratón por un punto se ven los datos del caso, sin nombres de víctimas.</p>
+      <p class="nota">Los <span class="k hueco"></span>puntos sin relleno indican que no consta el desarrollador. Pasa el puntero por un punto para ver la ficha del caso.</p>
     </section>
   </div>
 </div>
 <div class="fin">
   <h2>Cómo interpretar estos datos</h2>
-  <p>Cuando digo que no se conoce al desarrollador, me refiero a que el dato no está en el catálogo. Es posible que la policía o la víctima lo sepan y que no se haya publicado.</p>
-  <p>El número de casos depende de lo que publican los medios y de lo que se añade al catálogo, de modo que no sirve para calcular cuántos daños causa la IA en total.</p>
-  <details><summary>Ver los datos en una tabla</summary><table id="tabla"><thead><tr><th scope="col">Tipo de daño</th><th scope="col">Casos</th><th scope="col">Sin desarrollador conocido</th><th scope="col">%</th></tr></thead><tbody></tbody></table></details>
+  <p>«No consta el desarrollador» significa que el catálogo no identifica a una entidad concreta. El dato puede estar disponible en otras fuentes.</p>
+  <p>Los recuentos reflejan los casos que documenta el catálogo. Pueden variar por cambios en la cobertura o por el tiempo que transcurre hasta que se incorporan los incidentes. No permiten estimar el total de daños relacionados con la IA.</p>
+  <details><summary>Recuentos por tipo de daño</summary><table id="tabla"><thead><tr><th scope="col">Tipo de daño</th><th scope="col">Casos</th><th scope="col">No consta el desarrollador</th><th scope="col">% sin identificar</th></tr></thead><tbody></tbody></table></details>
   <footer>
     <p>Datos: McGregor, S. (2021). Preventing repeated real world AI failures by cataloging incidents: The AI Incident Database. <a href="https://incidentdatabase.ai/">incidentdatabase.ai</a>, copia del 26 de octubre de 2026 (CC BY-SA 4.0). Los tipos de daño y sus definiciones, traducidas y resumidas, son los del MIT AI Risk Repository: Slattery, P. et al. (2024). <a href="https://arxiv.org/abs/2408.12622">arxiv.org/abs/2408.12622</a>.</p>
     <p>Ilias Jaddi Douieb. Práctica de Visualización de datos, Máster Universitario de Ciencia de Datos (UOC).</p>
@@ -205,7 +204,7 @@ function filas(gr,foco,notas=[]){
   const mL=d3.max(L,x=>x.length),mN=d3.max(N,x=>x.length);let best=[0,1];
   for(let k=2;k<=8;k++){const p=Math.min((hf-sep)/k,(W-lw-74)/(Math.ceil(mL/k)+Math.ceil(mN/k)+3),11);if(p>=best[0])best=[p,k]}
   const [p,k]=best,cx=lw+(Math.ceil(mL/k)+1.5)*p+4,sal={},alto=Math.min(hf,k*p+sep+10),y0=top+Math.max(0,(H-top-20-alto*gr.length)/2);
-  const tx=[txt(cx-10,y0-22,lado?"Se conoce al desarrollador":"Se conoce","","end"),txt(cx+10,y0-22,"No se conoce")];
+  const tx=[txt(cx-10,y0-22,lado?"Consta el desarrollador":"Consta","","end"),txt(cx+10,y0-22,"No consta")];
   gr.forEach((g,j)=>{const y=y0+j*alto+(lado?0:17),a=foco==null||foco===j?1:.14;
     L[j].forEach((d,i)=>sal[d.i]={x:cx-1.4*p-Math.floor(i/k)*p,y:y+(i%k)*p+p/2,r:p*.39,a,c:AZUL,h:0});
     N[j].forEach((d,i)=>sal[d.i]={x:cx+1.4*p+Math.floor(i/k)*p,y:y+(i%k)*p+p/2,r:p*.4,a,c:NAR,h:1});
@@ -213,7 +212,7 @@ function filas(gr,foco,notas=[]){
     if(lado){tx.push({...txt(0,med-2,g.n),o,def:g.def},{...txt(0,med+15,fmt(n)+" casos","s"),o})}else tx.push({...txt(8,y-5,g.n+" ("+n+")"),o,def:g.def});
     tx.push({...txt(cx+1.4*p+Math.ceil(N[j].length/k)*p+8,med+6,n===0?"sin casos":n<20?N[j].length+" de "+n:pct(N[j].length/n),"v"),o});
     if(lado&&n>=20&&(foco===j||foco==null))tx.push(txt(cx+1.4*p+Math.ceil(N[j].length/k)*p+8,med+23,N[j].length+" de "+n,"s"));
-    if(lado&&foco===j)tx.push(txt(cx-1.4*p-Math.ceil(L[j].length/k)*p-6,y-7,pct(L[j].length/n)+" con desarrollador conocido","v"));
+    if(lado&&foco===j)tx.push(txt(cx-1.4*p-Math.ceil(L[j].length/k)*p-6,y-7,pct(L[j].length/n)+" con desarrollador identificado","v"));
     if(W>760)for(const z of notas)if(z.j===j)z.t.forEach((q,i)=>tx.push(txt(cx+1.4*p+Math.ceil(N[j].length/k)*p+z.dx,med+4+i*17-(z.t.length-1)*8,q,"n")))});
   return {sal,tx,ej:[cx,y0-8,y0+alto*gr.length-6]};
 }
@@ -232,45 +231,45 @@ const E={
     o.li=[`M${xa},${ya-4}V${yb+14}H${xb-m-8}`,`M${xb-m-15},${yb+9}l7,5l-7,5`];
     o.tx.push(txt(xa+(g?10:6),yb+4,"×4,2","g"));if(g)o.tx.push(txt(xa+10,yb+34,"de 109 a 463 casos","s"));o.tx.push(txt(xc,H*.9-34+40,g?"hasta octubre":"oct.","s","middle"));
     const [x6,,m6]=o.col(2016),[,y7]=o.col(2017),[x9]=o.col(2019),yk=y7-8;o.li.push(`M${x6-m6},${yk+7}v-7H${x9+m6}v7`);o.tx.push(txt((x6+x9)/2,yk-9,g?"Entre 41 y 51 casos al año":"41 a 51 al año","n","middle"));
-    const y26=o.col(2026)[1];if(g)o.tx.push(txt(xc,y26-19,"65 % sin","n","middle"),txt(xc,y26-3,"clasificar","n","middle"));
-    o.mk=[[MOR,"Con intención de hacer daño"],[VER,"Sin intención"],[GRI,"Sin clasificar u otros"]];return o},
-  danos(){return filas(porDano(),null,[{j:1,dx:86,t:["← En estos dos primeros tipos, el dato","falta en más de la mitad de los casos"]}])},
+    const y26=o.col(2026)[1],d26=D.filter(d=>d.anio===2026);if(g)o.tx.push(txt(xc,y26-19,pct(d26.filter(d=>d.dano===8).length/d26.length)+" sin tipo","n","middle"),txt(xc,y26-3,"de daño","n","middle"));
+    o.mk=[[MOR,"Intencionales"],[VER,"No intencionales"],[GRI,"Otra intención o sin clasificar"]];return o},
+  danos(){return filas(porDano(),null,[{j:1,dx:86,t:["← Más de la mitad de los casos","sin desarrollador identificado"]}])},
   fallos(){return filas(porDano(),3)},
   cuadrante(){const g=W>600,l=g?64:46,r=W-(g?24:12),t=H*.1,b=H*.86,x=d3.scaleLinear([0,95],[l,r]),y=d3.scaleLog([.09,28],[b,t]),k=Math.max(.95,(r-l)*.0019),sal={},tx=[],ci=[];
     const cre=v=>v>=1?"×"+dec(v,1):"−"+Math.round(100*(1-v))+" %";
     for(const [d,px,py] of CUAD){const q=D.filter(e=>e.dano===d),cx=x(px),cy=y(py),R=k*Math.sqrt(q.length);
       for(const e of q)sal[e.i]={x:cx,y:cy,r:1,a:0,...consta(e)};
       ci.push({x:cx,y:cy,r:R,c:px>50?NAR:AZUL});
-      const n=g?DANO[d]:["Fraudes","Desinformación","Info. falsa","Fallos","Privacidad","Discriminación","Cont. tóxico"][d],m=cre(py)+" y "+pct(q.filter(e=>e.no).length/q.length)+" sin desarrollador";
+      const n=g?DANO[d]:["Fraudes","Desinformación","Info. falsa","Fallos","Privacidad","Discriminación","Cont. tóxico"][d],m=cre(py)+" · "+pct(q.filter(e=>e.no).length/q.length)+" sin identificar";
       const [ax,ay,an]=d===0?[cx+(g?R:12),cy+R+18,"end"]:d===6?[cx-R,cy+R+17,"start"]:d===1&&g?[cx+R,cy+R+18,"middle"]:[cx+R+8,cy-1,"start"];
       if(g)tx.push(txt(ax,ay,n,"",an),txt(ax,ay+16,m,"s",an));
       else tx.push(d<2?txt(cx-R-6,cy+5,n+" "+cre(py),"","end"):d===6?txt(cx-R,cy+R+15,n+" "+cre(py)):txt(cx+R+6,cy+5,n+" "+cre(py)))}
     const mx=x(MEDIA[0]),my=y(MEDIA[1]);
     for(const v of[0,25,50,75])tx.push(txt(x(v),b+20,v+" %","s","middle"));for(const [v,n] of[[20,"×20"],[5,"×5"],[1,"igual"],[.2,"−80 %"]])tx.push(txt(l-8,y(v)+4,n,"s","end"));
-    tx.push(txt(r,b+40,g?"Casos sin desarrollador conocido →":"Sin desarrollador conocido →","","end"),txt(0,t-26,"↑ Cambio en los casos por año"),...(g?[txt(r-8,t+20,"Crecen más y falta más el dato","v","end")]:[]),txt(mx+6,g?b-10:b-60,"media","s"),txt(r-6,my+16,"media ×"+dec(MEDIA[1]),"s","end"),txt(r-6,y(1)+18,g?"↓ Debajo de esta línea hay menos casos que antes":"↓ menos casos","n","end"));
+    tx.push(txt(r,b+40,g?"% de casos sin desarrollador identificado →":"% sin desarrollador identificado →","","end"),txt(0,t-26,"↑ Cambio en los casos por año"),txt(mx+6,g?b-10:b-60,"total clasificado","s"),txt(r-6,my+16,"total clasificado ×"+dec(MEDIA[1]),"s","end"),txt(r-6,y(1)+18,"↓ Menor recuento anual","n","end"));
     return{sal,tx,ci,li:[`M${l},${b}H${r}`,`M${l},${b}V${t}`],pu:[`M${mx},${b}V${t}`,`M${l},${my}H${r}`,`M${l},${y(1)}H${r}`],zona:[mx,t,r-mx,my-t]}},
   mezcla(){const g=W>600,m=MEZCLA,w=g?Math.min(150,W*.17):66,x1=g?W*.07:4,x2=x1+w+(g?W*.09:26),xt=x2+w+(g?30:24),b=H*.86,u=(b-H*.14)/62,NA="#f59a68",NB="#f9c3a8";
     const seg=[[0,m[0],NAR,[]],
-      [m[0],m[1],NB,g?["El desarrollador se identifica menos","Explica una cuarta parte de la subida. Por ejemplo,","en fraude no se conocía en el 69 % y ahora en el 88 %"]:["Se identifica menos","Una cuarta parte de la subida"]],
-      [m[1],m[2],NA,g?["Hay más casos de fraude y desinformación","Explica tres cuartas partes de la subida, porque son los","daños en los que menos se conoce al desarrollador"]:["Más fraude","y más desinformación.","Tres cuartas partes de la subida"]]];
+      [m[0],m[1],NB,g?["Cambio dentro de cada tipo","≈ ¼ del aumento"]:["Cambio dentro","de cada tipo","≈ ¼ del aumento"]],
+      [m[1],m[2],NA,g?["Cambio en el peso de los tipos","≈ ¾ del aumento"]:["Cambio en el peso","de los tipos","≈ ¾ del aumento"]]];
     const y1=b-m[0]*u,y2=b-m[2]*u,xm=x1+w/2;
     return{sal:{},ba:[{x:x1,w,y:b-m[0]*u,h:m[0]*u,c:NAR},...seg.map(([a,c,f])=>({x:x2,w,y:b-c*u+(c<m[2]?2:0),h:(c-a)*u-(c<m[2]?2:0),c:f}))],
       li:[`M${x1-4},${b}H${x2+w+4}`,`M${xm},${y1-30}V${y2+16}H${x2-9}`,`M${x2-16},${y2+11}l7,5l-7,5`,...seg.slice(1).map(([a,c])=>`M${x2+w+7},${b-c*u+4}h7V${b-a*u-4}h-7`)],pu:[`M${x1+w},${b-m[0]*u}H${x2}`],
-      tx:[txt(x1+w/2,b-m[0]*u-10,dec(m[0],1)+" %","v","middle"),txt(x2+w/2,b-m[2]*u-10,dec(m[2],1)+" %","v","middle"),txt(x1+w/2,b+22,"2020-22","","middle"),txt(x2+w/2,b+22,"2025-26","","middle"),txt(x1,H*.14-38,"Casos sin desarrollador conocido"),txt(xm+(g?8:4),y2+6,"×3,3",g?"g":"v"),
+      tx:[txt(x1+w/2,b-m[0]*u-10,dec(m[0],1)+" %","v","middle"),txt(x2+w/2,b-m[2]*u-10,dec(m[2],1)+" %","v","middle"),txt(x1+w/2,b+22,"2020–22","","middle"),txt(x2+w/2,b+22,g?"2025–oct. 2026":"2025–26","","middle"),txt(x1,H*.14-38,"% sin desarrollador identificado"),txt(xm+(g?8:4),y2+6,"×"+dec(m[2]/m[0],1),g?"g":"v"),
         ...seg.flatMap(([a,c,,q])=>q.map((t,i)=>txt(xt,b-(a+c)/2*u-(q.length-1)*9+i*18+5,t,i?"s":"v")))]}},
-  genero(){const r=D.filter(d=>d.anio>=2023&&!(sinInc&&d.inc)),g=[];for(const s of[1,0])for(const k of[0,1])g.push({n:(k?"Hombres":"Mujeres")+(s?", sexual falso":", otros daños"),l:r.filter(d=>d.gen===k&&d.sex===s)});return filas(g,null,[{j:2,dx:82,t:["En los otros","daños la diferencia","es menor"]}])},
+  genero(){const r=D.filter(d=>d.anio>=2023&&!(sinInc&&d.inc)),g=[];for(const s of[1,0])for(const k of[0,1])g.push({n:GEN[k]+(s?" · contenido sexual":" · otros daños"),l:r.filter(d=>d.gen===k&&d.sex===s)});return filas(g,null)},
   explora(){const a=+$("f-desde").value,l=filtra();return columnas(l,a<=2015?["≤2015",...d3.range(2016,2027)]:d3.range(a,2027),d=>a<=2015&&d.anio<=2015?"≤2015":d.anio,d=>d.no,consta)}
 };
 const DEF=[
-  "Uso de la IA para obtener ventaja sobre otras personas mediante engaños, estafas, chantaje o manipulación. Incluye suplantar a alguien para conseguir dinero, el plagio y la creación de imágenes humillantes o sexuales.",
-  "Uso de la IA para hacer campañas de desinformación a gran escala, vigilancia maliciosa, censura o propaganda, con el fin de manipular la política, la opinión pública o el comportamiento.",
-  "Sistemas de IA que, sin intención, generan o difunden información incorrecta o engañosa y pueden llevar a creencias equivocadas.",
-  "Sistemas de IA que no funcionan de forma fiable o eficaz en distintas condiciones, con errores que pueden tener consecuencias graves.",
-  "Sistemas de IA que memorizan y filtran datos personales sensibles, o que deducen información privada de una persona sin su consentimiento.",
-  "Trato desigual de la IA a personas o grupos, a menudo por raza, género u otras características sensibles, con resultados o representaciones injustas.",
-  "IA que expone a los usuarios a contenido dañino, abusivo o inapropiado, como discursos de odio, violencia, extremismo o actos ilegales.",
-  "Reúne el resto de las categorías, con pocos casos cada una. Las más numerosas son el uso excesivo o inseguro de la IA y el rendimiento desigual entre grupos.",
-  "Casos a los que el catálogo todavía no ha asignado un tipo de daño. La mayoría son de 2026."];
+  "Uso de la IA para obtener ventaja mediante engaño, fraude, chantaje o manipulación. Incluye la suplantación, el plagio y la creación de imágenes humillantes o sexuales.",
+  "Uso de la IA para influir en la opinión pública, la política o la conducta a gran escala mediante desinformación, vigilancia maliciosa, censura o propaganda.",
+  "Generación o difusión no intencional de información incorrecta o engañosa mediante IA.",
+  "Errores de sistemas de IA que no funcionan de forma fiable o eficaz en distintas condiciones y que pueden tener consecuencias graves.",
+  "Exposición de datos personales sensibles memorizados por un sistema de IA o inferencia de información privada sin consentimiento.",
+  "Trato desigual o representaciones injustas de personas o grupos por parte de un sistema de IA, a menudo por características como la raza o el género.",
+  "Exposición a contenido dañino o abusivo a través de la IA, como discursos de odio, violencia, extremismo o actos ilegales.",
+  "Categorías con pocos casos que se muestran en conjunto. Las más frecuentes son el uso excesivo o inseguro de la IA y el rendimiento desigual entre grupos.",
+  "Incidentes sin tipo de daño asignado en el catálogo. La mayoría ocurrieron en 2026."];
 function define(b,d){const c=$("def");c.replaceChildren();const t=document.createElement("b");t.textContent=DANO[d];c.append(t,DEF[d]);c.hidden=false;
   const x=Math.min(b.offsetLeft,W-c.offsetWidth-4),y=b.offsetTop+b.offsetHeight+4;c.style.left=Math.max(0,x)+"px";c.style.top=(y+c.offsetHeight>H-6?b.offsetTop-c.offsetHeight-4:y)+"px"}
 function nombres(tx,ya){$("def").hidden=true;$("nombres").replaceChildren(...tx.filter(t=>t.def!=null).map(t=>{const b=document.createElement("button");b.type="button";b.className="def";b.textContent=t.t;b.setAttribute("aria-describedby","def");
@@ -278,10 +277,10 @@ function nombres(tx,ya){$("def").hidden=true;$("nombres").replaceChildren(...tx.
   for(const e of["pointerenter","focus","click"])b.addEventListener(e,()=>define(b,t.def));for(const e of["pointerleave","blur"])b.addEventListener(e,()=>$("def").hidden=true);return b}))}
 addEventListener("keydown",e=>{if(e.key==="Escape")$("def").hidden=true});
 const RECORTES={
-  danos:[["CNN, 4 de febrero de 2024","Finance worker pays out $25 million after video call with deepfake ‘chief financial officer’","Un empleado paga 25 millones de dólares tras una videollamada con un falso director financiero.","No se conoce al desarrollador","https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html",1]],
-  fallos:[["CNN, 21 de diciembre de 2022","Tesla ‘full self-driving’ triggered an eight-car crash, a driver tells police","La conducción autónoma de Tesla causó un choque de ocho coches, según dijo un conductor a la policía.","La marca está en el titular","https://www.cnn.com/2022/12/21/business/tesla-fsd-8-car-crash/index.html",0],
-    ["The Guardian, 24 de julio de 2022","Chess robot grabs and breaks finger of seven-year-old opponent","Un robot de ajedrez rompe el dedo a su rival de siete años.","Uno de los 34 fallos sin desarrollador conocido","https://www.theguardian.com/sport/2022/jul/24/chess-robot-grabs-and-breaks-finger-of-seven-year-old-opponent-moscow",1]],
-  genero:[["CNN, 20 de septiembre de 2023","Outcry in Spain as artificial intelligence used to create fake naked images of underage girls","Indignación en España por el uso de IA para crear desnudos falsos de chicas menores.","No se conoce al desarrollador","https://www.cnn.com/2023/09/20/europe/spain-deepfake-images-investigation-scli-intl/index.html",1]]};
+  danos:[["CNN, 4 de febrero de 2024","Finance worker pays out $25 million after video call with deepfake ‘chief financial officer’","Un empleado pagó 25 millones de dólares tras una videollamada en la que se suplantó al director financiero.","No consta el desarrollador","https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html",1]],
+  fallos:[["CNN, 21 de diciembre de 2022","Tesla ‘full self-driving’ triggered an eight-car crash, a driver tells police","Según declaró un conductor a la policía, el sistema de conducción de Tesla provocó un choque de ocho vehículos.","Tesla figura como desarrollador","https://www.cnn.com/2022/12/21/business/tesla-fsd-8-car-crash/index.html",0],
+    ["The Guardian, 24 de julio de 2022","Chess robot grabs and breaks finger of seven-year-old opponent","Un robot de ajedrez rompió un dedo a su rival de siete años.","No consta el desarrollador","https://www.theguardian.com/sport/2022/jul/24/chess-robot-grabs-and-breaks-finger-of-seven-year-old-opponent-moscow",1]],
+  genero:[["CNN, 20 de septiembre de 2023","Outcry in Spain as artificial intelligence used to create fake naked images of underage girls","Uso de IA para generar imágenes falsas de menores desnudas en España.","No consta el desarrollador","https://www.cnn.com/2023/09/20/europe/spain-deepfake-images-investigation-scli-intl/index.html",1]]};
 const ficha=([f,t,es,n,u,h])=>{const a=document.createElement("a");a.className="recorte";a.href=u;a.target="_blank";a.rel="noopener";
   const m=(k,x,l)=>{const e=document.createElement(k);e.textContent=x;if(l)e.lang=l;a.append(e);return e};m("small",f);m("b",t,"en");m("span",es);
   const e=m("em"," "+n),i=document.createElement("span");i.className="k"+(h?" hueco":"");if(!h)i.style.background=AZUL;e.prepend(i);return a};
@@ -306,7 +305,7 @@ function pon(e,ya){
   if(ci)svg.insert("g","g").selectAll("circle").data(ci).join("circle").attr("cx",c=>c.x).attr("cy",c=>c.y).attr("fill",c=>c.c).attr("stroke","#fff").attr("stroke-width",1.5).attr("r",0).transition().delay(dur*.7).duration(dur*.6).attr("r",c=>c.r);
   if(mk)mk.forEach(([c,t],i)=>{T.append("circle").attr("cx",8).attr("cy",H*.1+i*22).attr("r",5).attr("fill",c);tx.push(txt(20,H*.1+5+i*22,t))});
   nombres(tx,ya);T.selectAll("text").data(tx.filter(t=>t.def==null)).join("text").attr("x",t=>t.x).attr("y",t=>t.y).attr("class",t=>t.cl).attr("text-anchor",t=>t.an).attr("opacity",t=>t.o??1).text(t=>t.t);
-  if(e==="explora"){const l=filtra(),n=l.filter(d=>d.no).length;$("res").textContent=l.length?fmt(l.length)+(l.length===1?" caso. ":" casos. ")+(l.length<20?"No se conoce al desarrollador en "+n+".":"No se conoce al desarrollador en el "+pct(n/l.length)+"."):"No hay ningún caso con esos filtros."}
+  if(e==="explora"){const l=filtra(),n=l.filter(d=>d.no).length;$("res").textContent=l.length?fmt(l.length)+(l.length===1?" caso. ":" casos. ")+"No consta el desarrollador en "+(l.length<20?fmt(n):"el "+pct(n/l.length))+".":"No hay casos con esos filtros."}
 }
 function cuenta(s){const c=s.querySelector(".cifra");if(!c||quieto||c.dataset.ok)return;c.dataset.ok=1;const n=+c.dataset.n,u=(c.dataset.s||"").replace(" ","\u00a0"),pre=c.dataset.p||"",nd=+c.dataset.d||0;
   const t=d3.timer(ms=>{const k=Math.min(1,ms/1100);const v=n*d3.easeCubicOut(k);c.textContent=pre+(nd?dec(v,nd):fmt(v))+u;if(k===1)t.stop()})}
@@ -324,7 +323,7 @@ const tb=document.querySelector("#tabla tbody");
 caja.addEventListener("pointermove",ev=>{const b=caja.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;let m=null,md=100;
   for(const d of act){const p=P[d.i],q=(p.x-x)**2+(p.y-y)**2;if(q<md){md=q;m=d}}
   if(!m||escena==="inicio"){tip.hidden=true;return}
-  tip.textContent=`Caso ${m.id}, ${m.anio}\n${DANO[m.dano]}\n${m.no?"No se conoce al desarrollador":"Se conoce al desarrollador"}\n${m.nn===1?"1 noticia":m.nn+" noticias"}`;
+  tip.textContent=`Caso ${m.id}, ${m.anio}\n${DANO[m.dano]}\n${m.no?"No consta el desarrollador":"Consta el desarrollador"}\n${m.nn===1?"1 noticia":m.nn+" noticias"}`;
   tip.hidden=false;tip.style.left=Math.min(ev.clientX+14,innerWidth-270)+"px";tip.style.top=Math.min(ev.clientY+14,innerHeight-130)+"px"});
 caja.addEventListener("pointerleave",()=>tip.hidden=true);
 addEventListener("scroll",()=>tip.hidden=true,{passive:true});
